@@ -10,6 +10,7 @@ import { Colors, FontSize, Spacing } from '@/constants/theme';
 import { OTHER_BOOKINGS } from '@/data/other-bookings';
 import { MAX_GUESTS } from '@/data/tables';
 import { findFreeTable, suggestOtherTimes } from '@/services/booking-service';
+import { useBookings } from '@/state/bookings-context';
 import { bookingTimes, dayLabel, formatDate, nextDays } from '@/utils/time';
 
 const DAYS = nextDays(7);
@@ -26,6 +27,7 @@ function timeForDay(day: string, wanted: string): string {
 }
 
 export default function BookScreen() {
+  const { bookings: myBookings } = useBookings();
   const [date, setDate] = useState(FIRST_DAY);
   const [time, setTime] = useState(timeForDay(FIRST_DAY, '19:00'));
   const [guests, setGuests] = useState(2);
@@ -64,7 +66,8 @@ export default function BookScreen() {
     if (newNameError || newPhoneError) return;
 
     // 2. Ask the booking service for a free table (sequence diagram).
-    const bookings = OTHER_BOOKINGS;
+    //    Other guests' bookings and this guest's own bookings both take tables.
+    const bookings = [...OTHER_BOOKINGS, ...myBookings];
     const table = findFreeTable(date, time, guests, bookings);
 
     if (table) {

@@ -1,0 +1,122 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { BigButton } from '@/components/big-button';
+import { PreOrderLines } from '@/components/pre-order-lines';
+import { Colors, FontSize, Spacing } from '@/constants/theme';
+import { useBookings } from '@/state/bookings-context';
+import { formatDate } from '@/utils/time';
+
+export default function ConfirmedScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { bookings } = useBookings();
+  const booking = bookings.find((b) => b.id === id);
+
+  // Leave the booking screens and open a tab.
+  function goTo(tab: '/' | '/bookings') {
+    router.dismissAll();
+    router.navigate(tab);
+  }
+
+  if (!booking) {
+    return (
+      <View style={styles.notFound}>
+        <Text style={styles.text}>Booking not found.</Text>
+        <BigButton title="Back to Home" onPress={() => goTo('/')} />
+      </View>
+    );
+  }
+
+  return (
+    <ScrollView contentContainerStyle={styles.content}>
+      <View style={styles.check}>
+        <Text style={styles.checkMark}>✓</Text>
+      </View>
+      <Text style={styles.title}>Your table is booked!</Text>
+      <Text style={styles.number}>Confirmation number {booking.confirmationNumber}</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>
+          {formatDate(booking.date)} · {booking.time}
+        </Text>
+        <Text style={styles.text}>
+          {booking.guests} guests · Table {booking.tableNumber}
+        </Text>
+        <Text style={styles.text}>
+          {booking.customer.name} · {booking.customer.phone}
+        </Text>
+        <View style={styles.divider} />
+        <PreOrderLines preOrder={booking.preOrder} bookingTime={booking.time} />
+      </View>
+
+      <BigButton title="My bookings" onPress={() => goTo('/bookings')} />
+      <BigButton title="Back to Home" variant="outline" onPress={() => goTo('/')} />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: {
+    padding: Spacing.l,
+    gap: Spacing.m,
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
+  },
+  check: {
+    alignSelf: 'center',
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: Colors.success,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: Spacing.m,
+  },
+  checkMark: {
+    color: '#FFFFFF',
+    fontSize: 48,
+    fontWeight: 'bold',
+  },
+  title: {
+    fontSize: FontSize.title,
+    fontWeight: 'bold',
+    color: Colors.text,
+    textAlign: 'center',
+  },
+  number: {
+    fontSize: FontSize.body,
+    color: Colors.text,
+    textAlign: 'center',
+    fontWeight: '600',
+  },
+  card: {
+    backgroundColor: Colors.card,
+    borderRadius: 14,
+    borderWidth: 2,
+    borderColor: Colors.border,
+    padding: Spacing.m,
+    gap: Spacing.xs,
+  },
+  cardTitle: {
+    fontSize: FontSize.large,
+    fontWeight: 'bold',
+    color: Colors.text,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: Colors.border,
+    marginVertical: Spacing.s,
+  },
+  text: {
+    fontSize: FontSize.body,
+    color: Colors.text,
+  },
+  notFound: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.m,
+    padding: Spacing.l,
+  },
+});

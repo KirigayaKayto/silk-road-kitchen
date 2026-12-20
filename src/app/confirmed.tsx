@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BigButton } from '@/components/big-button';
 import { PreOrderLines } from '@/components/pre-order-lines';
+import { ScreenHeader } from '@/components/screen-header';
 import { Colors, FontSize, MIN_BUTTON_HEIGHT, Spacing } from '@/constants/theme';
 import { useBookings } from '@/state/bookings-context';
 import { formatDate } from '@/utils/time';
@@ -31,50 +32,70 @@ export default function ConfirmedScreen() {
     return (
       <View style={styles.notFound}>
         <Text style={styles.text}>Booking not found.</Text>
-        <BigButton title="Back to Home" onPress={() => goTo('/')} />
+        <BigButton title="Home" onPress={() => goTo('/')} />
       </View>
     );
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.content}>
-      <View style={styles.check}>
-        <Text style={styles.checkMark}>✓</Text>
-      </View>
-      <Text style={styles.title}>Your table is booked!</Text>
-      <Text style={styles.number}>Confirmation number {booking.confirmationNumber}</Text>
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ expanded: showDetails }}
-        onPress={() => setShowDetails(!showDetails)}
-        style={styles.toggle}>
-        <Text style={styles.toggleText}>{showDetails ? 'Hide details ▴' : 'Show details ▾'}</Text>
-      </Pressable>
-
-      {showDetails && (
-        <View style={styles.card}>
-          <Text style={styles.cardTitle}>
-            {formatDate(booking.date)} · {booking.time}
-          </Text>
-          <Text style={styles.text}>
-            {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'} · Table {booking.tableNumber}
-          </Text>
-          <Text style={styles.text}>
-            {booking.customer.name} · {booking.customer.phone}
-          </Text>
-          <View style={styles.divider} />
-          <PreOrderLines preOrder={booking.preOrder} bookingTime={booking.time} />
+    <View style={styles.screen}>
+      {/* An empty top bar: the booking is done, there is nothing to go back to. */}
+      <ScreenHeader />
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.check}>
+          <Text style={styles.checkMark}>✓</Text>
         </View>
-      )}
+        <Text style={styles.title}>Your table is booked!</Text>
+        <Text style={styles.number}>Confirmation No. {booking.confirmationNumber}</Text>
 
-      <BigButton title="My bookings" onPress={() => goTo('/bookings')} />
-      <BigButton title="Back to Home" variant="outline" onPress={() => goTo('/')} />
-    </ScrollView>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: showDetails }}
+          onPress={() => setShowDetails(!showDetails)}
+          style={styles.toggle}>
+          <Text style={styles.toggleText}>{showDetails ? 'Hide details ▴' : 'Show details ▾'}</Text>
+        </Pressable>
+
+        {showDetails && (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>
+              {formatDate(booking.date)} · {booking.time}
+            </Text>
+            <Text style={styles.text}>
+              {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'} · Table {booking.tableNumber}
+            </Text>
+            <Text style={styles.text}>
+              {booking.customer.name} · {booking.customer.phone}
+            </Text>
+            <View style={styles.divider} />
+            <PreOrderLines preOrder={booking.preOrder} bookingTime={booking.time} />
+          </View>
+        )}
+
+        <View style={styles.buttons}>
+          <View style={styles.half}>
+            <BigButton title="Home" variant="outline" onPress={() => goTo('/')} />
+          </View>
+          <View style={styles.half}>
+            <BigButton title="My bookings" onPress={() => goTo('/bookings')} />
+          </View>
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+  },
+  buttons: {
+    flexDirection: 'row',
+    gap: Spacing.m,
+  },
+  half: {
+    flex: 1,
+  },
   content: {
     padding: Spacing.l,
     gap: Spacing.m,

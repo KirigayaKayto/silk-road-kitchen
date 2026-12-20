@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   text: {
-    fontSize: FontSize.small,
+    fontSize: FontSize.body,
     fontWeight: 'bold',
   },
 });

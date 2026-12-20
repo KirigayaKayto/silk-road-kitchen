@@ -1,5 +1,8 @@
 # Requirements — Phase 3: Book a table
 
+> **Layout changed in Phase 6:** see `specs/2026-12-20-match-wireframes/`.
+> The rules below still hold; the look of the screens follows the wireframes.
+
 ## Scope
 - All types of the class diagram in `src/models/`: `Customer`, `Table`,
   `BookingStatus`, `Booking`, `PreOrder`, `OrderItem` (`MenuItem` exists).

@@ -1,5 +1,8 @@
 # Validation — Phase 3: Book a table
 
+> **Layout changed in Phase 6:** see `specs/2026-12-20-match-wireframes/`.
+> The rules below still hold; the look of the screens follows the wireframes.
+
 The phase can be merged when every item holds:
 
 - [x] `npx tsc --noEmit` finishes without errors.

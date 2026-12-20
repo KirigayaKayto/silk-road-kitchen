@@ -3,17 +3,15 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BigButton } from '@/components/big-button';
-import { BookingSummary } from '@/components/booking-summary';
-import { DishPicture } from '@/components/dish-picture';
+import { ScreenHeader } from '@/components/screen-header';
 import { Stepper } from '@/components/stepper';
 import { Colors, FontSize, Spacing } from '@/constants/theme';
 import { MENU } from '@/data/menu';
-import { CATEGORIES } from '@/models/menu-item';
-import { kitchenStartTime, OrderItem, subtotal, total } from '@/models/pre-order';
+import { OrderItem, total } from '@/models/pre-order';
 import { createBooking } from '@/services/booking-service';
 import { useBookings } from '@/state/bookings-context';
 import { formatPrice } from '@/utils/format';
-import { minutesUntil } from '@/utils/time';
+import { formatDate, minutesUntil } from '@/utils/time';
 
 const MAX_PER_DISH = 20;
 // Malika needs pre-orders at least 2 hours before the booking.
@@ -43,7 +41,6 @@ export default function PreOrderScreen() {
     menuItemId: dish.id,
     quantity: quantities[dish.id],
   }));
-  const preOrder = { items };
 
   function setQuantity(dishId: string, quantity: number) {
     setQuantities((old) => ({ ...old, [dishId]: quantity }));
@@ -70,71 +67,42 @@ export default function PreOrderScreen() {
 
   return (
     <View style={styles.screen}>
+      <ScreenHeader back="Back" title="Pre-order" />
       <ScrollView contentContainerStyle={styles.content}>
-        <BookingSummary
-          title={`✅ Table ${tableNumber} is free`}
-          date={params.date}
-          time={params.time}
-          guests={guests}
-          tableNumber={tableNumber}
-        />
+        <Text style={styles.summary}>
+          {formatDate(params.date)}, {params.time}, {guests} {guests === 1 ? 'guest' : 'guests'}, table {tableNumber}
+        </Text>
 
         {canPreOrder ? (
-          <>
-            <Text style={styles.intro}>
-              Order your dishes now and they will be ready when you arrive. You pay at the restaurant.
-            </Text>
-            {CATEGORIES.map((category) => (
-              <View key={category} style={styles.category}>
-                <Text style={styles.categoryTitle}>{category}</Text>
-                {MENU.filter((dish) => dish.category === category).map((dish) => {
-                  const quantity = quantities[dish.id] ?? 0;
-                  return (
-                    <View key={dish.id} style={[styles.row, quantity > 0 && styles.rowChosen]}>
-                      <DishPicture emoji={dish.emoji} size={52} />
-                      <View style={styles.rowText}>
-                        <Text style={styles.dishName}>{dish.name}</Text>
-                        <Text style={styles.dishPrice}>
-                          {quantity > 1
-                            ? `${quantity} × ${formatPrice(dish.price)} = ${formatPrice(subtotal({ menuItemId: dish.id, quantity }))}`
-                            : formatPrice(dish.price)}
-                        </Text>
-                      </View>
-                      <Stepper
-                        value={quantity}
-                        min={0}
-                        max={MAX_PER_DISH}
-                        onChange={(q) => setQuantity(dish.id, q)}
-                        label={dish.name}
-                      />
-                    </View>
-                  );
-                })}
+          MENU.map((dish) => (
+            <View key={dish.id} style={styles.row}>
+              <View style={styles.rowText}>
+                <Text style={styles.dishName}>{dish.name}</Text>
+                <Text style={styles.dishPrice}>{formatPrice(dish.price)}</Text>
               </View>
-            ))}
-          </>
+              <Stepper
+                value={quantities[dish.id] ?? 0}
+                min={0}
+                max={MAX_PER_DISH}
+                onChange={(quantity) => setQuantity(dish.id, quantity)}
+                label={dish.name}
+              />
+            </View>
+          ))
         ) : (
-          <View style={styles.closed}>
-            <Text style={styles.closedTitle}>Pre-order closes 2 hours before your visit.</Text>
-            <Text style={styles.intro}>You can order at the restaurant. Your table is still free.</Text>
-          </View>
+          <Text style={styles.closed}>
+            Pre-order closes 2 hours before your visit. You can order at the restaurant.
+          </Text>
         )}
       </ScrollView>
 
       {/* Stays at the bottom while the list scrolls. */}
       <View style={styles.footer}>
-        {items.length > 0 ? (
-          <>
-            <View style={styles.totalRow}>
-              <Text style={styles.totalLabel}>Total</Text>
-              <Text style={styles.totalValue}>{formatPrice(total(preOrder))}</Text>
-            </View>
-            <Text style={styles.kitchen}>
-              Kitchen starts cooking at {kitchenStartTime(preOrder, params.time)}
-            </Text>
-          </>
-        ) : (
-          canPreOrder && <Text style={styles.kitchen}>No dishes chosen — you can also order at the restaurant.</Text>
+        {canPreOrder && (
+          <View style={styles.totalRow}>
+            <Text style={styles.total}>Total</Text>
+            <Text style={styles.total}>{formatPrice(total({ items }))}</Text>
+          </View>
         )}
         <BigButton title="Confirm booking" onPress={confirmBooking} disabled={saving} />
       </View>
@@ -147,39 +115,29 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.m,
-    gap: Spacing.m,
+    paddingHorizontal: Spacing.l,
+    paddingVertical: Spacing.m,
     width: '100%',
     maxWidth: 600,
     alignSelf: 'center',
   },
-  intro: {
+  summary: {
     fontSize: FontSize.body,
-    color: Colors.text,
-  },
-  category: {
-    gap: Spacing.s,
-  },
-  categoryTitle: {
-    fontSize: FontSize.large,
-    fontWeight: 'bold',
-    color: Colors.text,
+    color: Colors.textSecondary,
+    textAlign: 'center',
+    marginBottom: Spacing.s,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.s,
-    backgroundColor: Colors.card,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: Colors.border,
-    padding: Spacing.s,
-  },
-  rowChosen: {
-    borderColor: Colors.primary,
+    gap: Spacing.m,
+    paddingVertical: Spacing.m,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.disabled,
   },
   rowText: {
     flex: 1,
+    gap: 2,
   },
   dishName: {
     fontSize: FontSize.body,
@@ -187,48 +145,34 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   dishPrice: {
-    fontSize: FontSize.small + 1,
+    fontSize: FontSize.body,
     color: Colors.primary,
     fontWeight: '600',
   },
   closed: {
-    backgroundColor: Colors.card,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: Colors.border,
-    padding: Spacing.m,
-    gap: Spacing.s,
-  },
-  closedTitle: {
     fontSize: FontSize.body,
-    fontWeight: 'bold',
     color: Colors.text,
+    textAlign: 'center',
+    marginTop: Spacing.l,
   },
   footer: {
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
-    backgroundColor: Colors.card,
-    paddingHorizontal: Spacing.m,
-    paddingTop: Spacing.s,
+    borderTopWidth: 2,
+    borderTopColor: Colors.text,
+    paddingHorizontal: Spacing.l,
+    paddingTop: Spacing.m,
     paddingBottom: Spacing.l,
-    gap: Spacing.s,
+    gap: Spacing.m,
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
   },
   totalRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
-  totalLabel: {
+  total: {
     fontSize: FontSize.large,
     fontWeight: 'bold',
     color: Colors.text,
-  },
-  totalValue: {
-    fontSize: FontSize.large,
-    fontWeight: 'bold',
-    color: Colors.text,
-  },
-  kitchen: {
-    fontSize: FontSize.small + 1,
-    color: Colors.textSecondary,
   },
 });

@@ -1,5 +1,8 @@
 # Requirements — Phase 4: Pre-order and confirmation
 
+> **Layout changed in Phase 6:** see `specs/2026-12-20-match-wireframes/`.
+> The rules below still hold; the look of the screens follows the wireframes.
+
 ## Scope
 - The functions of the class diagram: `subtotal(item)`, `total(preOrder)`,
   `kitchenStartTime(preOrder, bookingTime)`, `confirm(booking)`, `cancel(booking)`.

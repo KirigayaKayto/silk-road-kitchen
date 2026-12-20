@@ -30,7 +30,7 @@ The data model follows the class diagram in `docs/uml/`. Types live in
 | `Booking` | `id: string`, `confirmationNumber: string`, `customer: Customer`, `tableNumber: number`, `date: string` (`YYYY-MM-DD`), `time: string` (`HH:MM`), `guests: number`, `status: BookingStatus`, `preOrder: PreOrder \| null` | `confirm(booking)`, `cancel(booking)` |
 | `PreOrder` | `items: OrderItem[]` (one or more) | `total(preOrder): number`, `kitchenStartTime(preOrder, bookingTime): string` |
 | `OrderItem` | `menuItemId: string`, `quantity: number` | `subtotal(item): number` |
-| `MenuItem` | `id: string`, `name: string`, `category: string`, `price: number` (UZS), `prepMinutes: number`, `ingredients: string`, `description: string`, `emoji: string` | |
+| `MenuItem` | `id: string`, `name: string`, `category: string`, `price: number` (UZS), `prepMinutes: number`, `ingredients: string`, `emoji: string` | |
 
 Relations from the class diagram: a customer makes 0..* bookings; a booking
 reserves 1 table; a booking has 0..1 pre-order (composition: the pre-order is

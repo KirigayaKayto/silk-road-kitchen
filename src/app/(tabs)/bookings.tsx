@@ -28,7 +28,7 @@ export default function BookingsScreen() {
     return (
       <View style={styles.empty}>
         <Text style={styles.emptyText}>You have no bookings yet.</Text>
-        <BigButton title="Book a table" onPress={() => router.push('/book')} />
+        <BigButton title="Book a table" onPress={() => router.push({ pathname: '/book', params: { from: 'Bookings' } })} />
       </View>
     );
   }
@@ -39,15 +39,11 @@ export default function BookingsScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.content}>
-      <Text style={styles.group}>Upcoming</Text>
-      {upcoming.length === 0 && <Text style={styles.text}>No upcoming bookings.</Text>}
       {upcoming.map((booking) => (
-        <BookingCard key={booking.id} booking={booking} canCancel onCancel={() => cancelBooking(booking.id)} />
+        <BookingCard key={booking.id} booking={booking} upcoming onCancel={() => cancelBooking(booking.id)} />
       ))}
-
-      {others.length > 0 && <Text style={styles.group}>Past and cancelled</Text>}
       {others.map((booking) => (
-        <BookingCard key={booking.id} booking={booking} canCancel={false} onCancel={() => {}} />
+        <BookingCard key={booking.id} booking={booking} upcoming={false} onCancel={() => {}} />
       ))}
     </ScrollView>
   );
@@ -60,16 +56,6 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 600,
     alignSelf: 'center',
-  },
-  group: {
-    fontSize: FontSize.large,
-    fontWeight: 'bold',
-    color: Colors.text,
-    marginTop: Spacing.s,
-  },
-  text: {
-    fontSize: FontSize.body,
-    color: Colors.text,
   },
   empty: {
     flex: 1,

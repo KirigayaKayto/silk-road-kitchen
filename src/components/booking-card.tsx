@@ -2,50 +2,50 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { BigButton } from '@/components/big-button';
-import { PreOrderLines } from '@/components/pre-order-lines';
 import { StatusBadge } from '@/components/status-badge';
 import { Colors, FontSize, Spacing } from '@/constants/theme';
 import { Booking } from '@/models/booking';
+import { total } from '@/models/pre-order';
+import { formatPrice } from '@/utils/format';
 import { formatDate } from '@/utils/time';
 
 type Props = {
   booking: Booking;
-  canCancel: boolean;
+  upcoming: boolean; // only upcoming bookings can be cancelled
   onCancel: () => void;
 };
 
-// One booking on the My Bookings screen.
-export function BookingCard({ booking, canCancel, onCancel }: Props) {
-  // true after "Cancel booking" was tapped: we ask before cancelling.
+// One booking on the My bookings screen.
+export function BookingCard({ booking, upcoming, onCancel }: Props) {
+  // true after "Cancel" was tapped: we ask before cancelling.
   const [asking, setAsking] = useState(false);
-  const cancelled = booking.status === 'cancelled';
 
   return (
-    <View style={[styles.card, cancelled && styles.cancelledCard]}>
-      <View style={styles.top}>
-        <Text style={styles.title}>
-          {formatDate(booking.date)} · {booking.time}
-        </Text>
-        <StatusBadge status={booking.status} />
-      </View>
-      <Text style={styles.text}>
-        {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'} · Table {booking.tableNumber}
+    <View style={[styles.card, !upcoming && styles.oldCard]}>
+      <Text style={styles.title}>
+        {formatDate(booking.date)} – {booking.time}
       </Text>
-      <Text style={styles.small}>Confirmation number {booking.confirmationNumber}</Text>
+      <Text style={styles.text}>
+        {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'}, table {booking.tableNumber}
+      </Text>
+      <Text style={styles.text}>
+        {booking.preOrder ? `Pre-order – ${formatPrice(total(booking.preOrder))}` : 'No pre-order'}
+      </Text>
 
-      <View style={styles.divider} />
-      <PreOrderLines preOrder={booking.preOrder} bookingTime={booking.time} />
-
-      {canCancel && !asking && (
-        <View style={styles.buttons}>
-          <BigButton title="Cancel booking" variant="outline" onPress={() => setAsking(true)} />
-        </View>
-      )}
-      {canCancel && asking && (
+      {upcoming && asking ? (
         <View style={styles.ask}>
           <Text style={styles.askText}>Cancel this booking?</Text>
           <BigButton title="Yes, cancel" onPress={onCancel} />
           <BigButton title="No, keep it" variant="outline" onPress={() => setAsking(false)} />
+        </View>
+      ) : (
+        <View style={styles.bottom}>
+          <Text style={styles.number}>No. {booking.confirmationNumber}</Text>
+          {upcoming ? (
+            <BigButton title="Cancel" variant="outline" onPress={() => setAsking(true)} />
+          ) : (
+            <StatusBadge status={booking.status} />
+          )}
         </View>
       )}
     </View>
@@ -61,36 +61,29 @@ const styles = StyleSheet.create({
     padding: Spacing.m,
     gap: Spacing.xs,
   },
-  cancelledCard: {
+  oldCard: {
     opacity: 0.7,
-  },
-  top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: Spacing.s,
   },
   title: {
     fontSize: FontSize.large,
     fontWeight: 'bold',
     color: Colors.text,
-    flexShrink: 1,
   },
   text: {
     fontSize: FontSize.body,
     color: Colors.text,
   },
-  small: {
-    fontSize: FontSize.small + 1,
+  bottom: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.s,
+    marginTop: Spacing.xs,
+  },
+  number: {
+    fontSize: FontSize.body,
     color: Colors.textSecondary,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: Colors.border,
-    marginVertical: Spacing.s,
-  },
-  buttons: {
-    marginTop: Spacing.s,
+    flexShrink: 1,
   },
   ask: {
     marginTop: Spacing.s,

@@ -11,7 +11,7 @@ type Props = {
   keyboardType?: 'default' | 'phone-pad';
 };
 
-// A large text field with a label above it and an error message under it.
+// A large underlined text field with a label above it and an error message under it.
 export function TextField({ label, value, onChangeText, placeholder, error, keyboardType = 'default' }: Props) {
   return (
     <View style={styles.field}>
@@ -32,7 +32,7 @@ export function TextField({ label, value, onChangeText, placeholder, error, keyb
 
 const styles = StyleSheet.create({
   field: {
-    gap: Spacing.xs,
+    width: '100%',
   },
   label: {
     fontSize: FontSize.body,
@@ -41,19 +41,17 @@ const styles = StyleSheet.create({
   },
   input: {
     minHeight: MIN_BUTTON_HEIGHT,
-    borderWidth: 2,
-    borderColor: Colors.border,
-    borderRadius: 12,
-    backgroundColor: Colors.card,
-    paddingHorizontal: Spacing.m,
+    borderBottomWidth: 2,
+    borderBottomColor: Colors.text,
     fontSize: FontSize.body,
     color: Colors.text,
   },
   inputError: {
-    borderColor: Colors.danger,
+    borderBottomColor: Colors.danger,
   },
   error: {
-    fontSize: FontSize.small + 1,
+    fontSize: FontSize.body,
+    marginTop: Spacing.xs,
     color: Colors.danger,
     fontWeight: '600',
   },

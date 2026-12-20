@@ -24,16 +24,15 @@ export default function MenuScreen() {
       renderItem={({ item }) => (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`${item.name}, ${formatPrice(item.price)}`}
+          accessibilityLabel={`${item.name}, ${item.ingredients}, ${formatPrice(item.price)}`}
           onPress={() => router.push({ pathname: '/dish/[id]', params: { id: item.id } })}
           style={({ pressed }) => [styles.row, pressed && styles.rowPressed]}>
-          <DishPicture emoji={item.emoji} size={64} />
+          <DishPicture emoji={item.emoji} size={80} />
           <View style={styles.rowText}>
             <Text style={styles.name}>{item.name}</Text>
             <Text style={styles.ingredients}>{item.ingredients}</Text>
             <Text style={styles.price}>{formatPrice(item.price)}</Text>
           </View>
-          <Text style={styles.chevron}>›</Text>
         </Pressable>
       )}
     />
@@ -53,18 +52,19 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: Colors.text,
     marginTop: Spacing.m,
-    marginBottom: Spacing.s,
+    paddingBottom: Spacing.xs,
+    paddingRight: Spacing.l,
+    alignSelf: 'flex-start',
+    borderBottomWidth: 2,
+    borderBottomColor: Colors.text,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.m,
-    backgroundColor: Colors.card,
-    borderRadius: 14,
-    padding: Spacing.s,
-    marginBottom: Spacing.s,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    paddingVertical: Spacing.m,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.disabled,
   },
   rowPressed: {
     backgroundColor: Colors.border,
@@ -86,10 +86,5 @@ const styles = StyleSheet.create({
     fontSize: FontSize.body,
     color: Colors.primary,
     fontWeight: '600',
-  },
-  chevron: {
-    fontSize: 32,
-    color: Colors.textSecondary,
-    paddingHorizontal: Spacing.s,
   },
 });

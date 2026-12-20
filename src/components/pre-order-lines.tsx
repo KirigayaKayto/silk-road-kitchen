@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   note: {
-    fontSize: FontSize.small + 1,
+    fontSize: FontSize.body,
     color: Colors.textSecondary,
   },
 });

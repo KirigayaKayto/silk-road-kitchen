@@ -1,5 +1,8 @@
 # Requirements — Phase 5: My Bookings
 
+> **Layout changed in Phase 6:** see `specs/2026-12-20-match-wireframes/`.
+> The rules below still hold; the look of the screens follows the wireframes.
+
 ## Scope
 - The guest's bookings are saved on the phone with
   `@react-native-async-storage/async-storage` (listed in `tech-stack.md`) and

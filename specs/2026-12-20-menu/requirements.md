@@ -1,5 +1,8 @@
 # Requirements — Phase 2: Menu
 
+> **Layout changed in Phase 6:** see `specs/2026-12-20-match-wireframes/`.
+> The rules below still hold; the look of the screens follows the wireframes.
+
 ## Scope
 - Mock data for the menu in `src/data/menu.ts`, following the `MenuItem`
   class: `id`, `name`, `category`, `price` (UZS), `prepMinutes`,

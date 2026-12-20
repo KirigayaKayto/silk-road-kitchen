@@ -9,7 +9,6 @@ export const MENU: MenuItem[] = [
     price: 45000,
     prepMinutes: 60,
     ingredients: 'Rice, beef, carrots, chickpeas',
-    description: 'Tashkent wedding plov cooked in a kazan: rice, carrots, chickpeas, quail eggs and tender beef.',
     emoji: '🍛',
   },
   {
@@ -19,7 +18,6 @@ export const MENU: MenuItem[] = [
     price: 38000,
     prepMinutes: 40,
     ingredients: 'Noodles, beef, peppers, vegetables',
-    description: 'Hand-pulled noodles with beef, peppers and vegetables in a rich sauce.',
     emoji: '🍜',
   },
   {
@@ -29,7 +27,6 @@ export const MENU: MenuItem[] = [
     price: 36000,
     prepMinutes: 45,
     ingredients: 'Dough, lamb, onion, sour cream',
-    description: 'Five large steamed dumplings with lamb and onion, served with sour cream.',
     emoji: '🥟',
   },
   {
@@ -39,7 +36,6 @@ export const MENU: MenuItem[] = [
     price: 42000,
     prepMinutes: 30,
     ingredients: 'Lamb, onion, non bread',
-    description: 'Three skewers of lamb grilled over charcoal, with onions and fresh non.',
     emoji: '🍢',
   },
   {
@@ -49,7 +45,6 @@ export const MENU: MenuItem[] = [
     price: 30000,
     prepMinutes: 50,
     ingredients: 'Lamb, potato, carrot, herbs',
-    description: 'Clear lamb soup with big pieces of potato, carrot and fresh herbs.',
     emoji: '🍲',
   },
   {
@@ -59,7 +54,6 @@ export const MENU: MenuItem[] = [
     price: 26000,
     prepMinutes: 40,
     ingredients: 'Rice, beef, vegetables, katyk',
-    description: 'Thick rice soup with beef and vegetables, served with katyk.',
     emoji: '🥣',
   },
   {
@@ -69,7 +63,6 @@ export const MENU: MenuItem[] = [
     price: 18000,
     prepMinutes: 10,
     ingredients: 'Tomato, onion, basil',
-    description: 'Thin slices of tomato and onion with basil: the classic salad for plov.',
     emoji: '🍅',
   },
   {
@@ -79,7 +72,6 @@ export const MENU: MenuItem[] = [
     price: 28000,
     prepMinutes: 15,
     ingredients: 'Green radish, beef, onion, egg',
-    description: 'Green radish, boiled beef, fried onion and egg.',
     emoji: '🥗',
   },
   {
@@ -89,7 +81,6 @@ export const MENU: MenuItem[] = [
     price: 20000,
     prepMinutes: 10,
     ingredients: 'Cucumber, tomato, pepper, herbs',
-    description: 'Cucumbers, tomatoes, peppers and herbs with sunflower oil.',
     emoji: '🥒',
   },
   {
@@ -99,7 +90,6 @@ export const MENU: MenuItem[] = [
     price: 12000,
     prepMinutes: 30,
     ingredients: 'Pastry, lamb, onion',
-    description: 'Flaky pastry with lamb and onion, baked on the wall of the tandoor.',
     emoji: '🥐',
   },
   {
@@ -109,7 +99,6 @@ export const MENU: MenuItem[] = [
     price: 5000,
     prepMinutes: 20,
     ingredients: 'Flour, water, yeast, salt',
-    description: 'Round flat bread from the tandoor, still warm.',
     emoji: '🫓',
   },
   {
@@ -119,7 +108,6 @@ export const MENU: MenuItem[] = [
     price: 8000,
     prepMinutes: 5,
     ingredients: 'Green tea',
-    description: 'A pot of green tea for the whole table.',
     emoji: '🍵',
   },
   {
@@ -129,7 +117,6 @@ export const MENU: MenuItem[] = [
     price: 15000,
     prepMinutes: 5,
     ingredients: 'Apricots, cherries',
-    description: 'Home-made compote of apricots and cherries.',
     emoji: '🧃',
   },
 ];

@@ -18,6 +18,7 @@ export default function TabLayout() {
         tabBarStyle: { backgroundColor: Colors.card, borderTopColor: Colors.border, height: 68, paddingTop: 6 },
         headerStyle: { backgroundColor: Colors.background },
         headerTitleStyle: { color: Colors.text, fontSize: FontSize.large, fontWeight: 'bold' },
+        headerTitleAlign: 'center',
         sceneStyle: { backgroundColor: Colors.background },
       }}>
       <Tabs.Screen
@@ -38,7 +39,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="bookings"
         options={{
-          title: 'My Bookings',
+          title: 'My bookings',
+          tabBarLabel: 'Bookings',
           tabBarIcon: ({ focused }) => <TabIcon emoji="📅" focused={focused} />,
         }}
       />

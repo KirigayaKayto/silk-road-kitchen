@@ -42,5 +42,9 @@ and the class and sequence diagrams in `docs/uml/`.
       and pre-order total, upcoming first
 - [x] "Cancel booking" with a confirmation question; status becomes cancelled
 
+## Phase 6 — Match the wireframes ✅
+- [x] Top bar, tab bar and all six screens as drawn in `docs/wireframes/`
+- [x] Class diagram and sequence diagram in `docs/uml/`
+
 Later (not planned yet): online payment, reviews, loyalty points, kitchen
 screen, Uzbek and Russian languages, reminders.

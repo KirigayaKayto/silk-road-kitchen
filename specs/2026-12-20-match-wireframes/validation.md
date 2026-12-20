@@ -17,4 +17,5 @@ The phase can be merged when every item holds:
 - [x] "Cancel" asks first; after "Yes, cancel" the card says "Cancelled".
 - [x] "‹ Back" on Pre-order returns to the form, still filled in.
 - [x] Book a table opened from the Plov page says "‹ Plov" and returns there.
-- [x] Buttons are at least 56 px high, `−` and `+` at least 48 × 48.
+- [x] Buttons are at least 56 px high; `−`, `+` and the date and time choices at
+      least 48 px.

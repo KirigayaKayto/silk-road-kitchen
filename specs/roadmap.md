@@ -4,11 +4,11 @@ Phases are small: each one is a slice of the app that can be built, checked
 and merged on its own. The phases follow the user flow in `docs/wireframes/`
 and the class and sequence diagrams in `docs/uml/`.
 
-## Phase 1 — Home screen
-- [ ] Remove the example code of the Expo template (`npm run reset-project`)
-- [ ] Brand colours and sizes in `src/constants/theme.ts`, light theme only
-- [ ] Tab bar with Home, Menu and My Bookings
-- [ ] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
+## Phase 1 — Home screen ✅
+- [x] Remove the example code of the Expo template (`npm run reset-project`)
+- [x] Brand colours and sizes in `src/constants/theme.ts`, light theme only
+- [x] Tab bar with Home, Menu and My Bookings
+- [x] Home screen as in `docs/wireframes/`: restaurant name, photo, opening
       hours, "Book a table" and "View menu" buttons
 
 ## Phase 2 — Menu

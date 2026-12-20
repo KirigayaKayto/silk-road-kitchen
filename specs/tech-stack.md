@@ -44,7 +44,11 @@ The `BookingService` from the sequence diagram is `src/services/booking-service.
 ## Running the app
 - `npx expo start`, then scan the QR code with the Expo Go app,
   or press `w` to open the app in a web browser.
-- `npx tsc --noEmit` must pass.
+- `npx tsc --noEmit` must pass. Run `npx expo start` once before it: Expo Router
+  generates the types of the routes (`.expo/types/`) when it starts, and a new
+  screen is unknown to TypeScript until then.
+- Links to screens with a parameter use the object form:
+  `router.push({ pathname: '/dish/[id]', params: { id } })`.
 
 ## What we are not using
 - No backend server or database in the first version

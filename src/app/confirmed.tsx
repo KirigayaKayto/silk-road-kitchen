@@ -9,13 +9,20 @@ import { formatDate } from '@/utils/time';
 
 export default function ConfirmedScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { bookings } = useBookings();
+  const { bookings, loaded } = useBookings();
   const booking = bookings.find((b) => b.id === id);
 
   // Leave the booking screens and open a tab.
   function goTo(tab: '/' | '/bookings') {
-    router.dismissAll();
+    // After a page reload there is nothing to close.
+    if (router.canDismiss()) {
+      router.dismissAll();
+    }
     router.navigate(tab);
+  }
+
+  if (!loaded) {
+    return null; // the saved bookings are still being read
   }
 
   if (!booking) {

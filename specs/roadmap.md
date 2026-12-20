@@ -34,11 +34,11 @@ and the class and sequence diagrams in `docs/uml/`.
       sends the pre-order to the kitchen and returns a confirmation number
 - [x] Booking confirmed screen with the number and a summary
 
-## Phase 5 — My Bookings
-- [ ] Bookings saved on the phone with AsyncStorage
-- [ ] My Bookings tab: list of bookings with date, time, guests, table, status
+## Phase 5 — My Bookings ✅
+- [x] Bookings saved on the phone with AsyncStorage
+- [x] My Bookings tab: list of bookings with date, time, guests, table, status
       and pre-order total, upcoming first
-- [ ] "Cancel booking" with a confirmation question; status becomes cancelled
+- [x] "Cancel booking" with a confirmation question; status becomes cancelled
 
 Later (not planned yet): online payment, reviews, loyalty points, kitchen
 screen, Uzbek and Russian languages, reminders.

@@ -17,12 +17,12 @@ and the class and sequence diagrams in `docs/uml/`.
 - [x] Dish details screen (photo, name, price, cooking time, description)
       with a "Book a table" button
 
-## Phase 3 — Book a table
-- [ ] Types from the class diagram in `src/models/`, mock tables in `src/data/`
-- [ ] `BookingService.findFreeTable(date, time, guests)` asks every table
+## Phase 3 — Book a table ✅
+- [x] Types from the class diagram in `src/models/`, mock tables in `src/data/`
+- [x] `BookingService.findFreeTable(date, time, guests)` asks every table
       `isFree(date, time)`, as in the sequence diagram
-- [ ] Book a table screen: date (next 7 days), time, number of guests, name, phone
-- [ ] "Check availability": if a table is free, go on to the Pre-order screen;
+- [x] Book a table screen: date (next 7 days), time, number of guests, name, phone
+- [x] "Check availability": if a table is free, go on to the Pre-order screen;
       if not, show "No free table" and suggest the nearest free times
 
 ## Phase 4 — Pre-order and confirmation

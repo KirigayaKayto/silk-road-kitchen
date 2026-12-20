@@ -1,17 +1,195 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { BigButton } from '@/components/big-button';
+import { ChoiceChip } from '@/components/choice-chip';
+import { Stepper } from '@/components/stepper';
+import { TextField } from '@/components/text-field';
 import { Colors, FontSize, Spacing } from '@/constants/theme';
+import { OTHER_BOOKINGS } from '@/data/other-bookings';
+import { MAX_GUESTS } from '@/data/tables';
+import { findFreeTable, suggestOtherTimes } from '@/services/booking-service';
+import { bookingTimes, dayLabel, formatDate, nextDays } from '@/utils/time';
 
-// Placeholder: the Book a table screen is built in Phase 3.
+const DAYS = nextDays(7);
+
+// The first day that still has times to book (today may be too late).
+const FIRST_DAY = DAYS.find((day) => bookingTimes(day).length > 0) ?? DAYS[1];
+
+// Keep the chosen time if the day has it, otherwise take 19:00 or the first time.
+function timeForDay(day: string, wanted: string): string {
+  const times = bookingTimes(day);
+  if (times.includes(wanted)) return wanted;
+  if (times.includes('19:00')) return '19:00';
+  return times[0] ?? '';
+}
+
 export default function BookScreen() {
+  const [date, setDate] = useState(FIRST_DAY);
+  const [time, setTime] = useState(timeForDay(FIRST_DAY, '19:00'));
+  const [guests, setGuests] = useState(2);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [nameError, setNameError] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  // Set when no table is free: the other times we suggest.
+  const [suggestions, setSuggestions] = useState<string[] | null>(null);
+
+  const times = bookingTimes(date);
+
+  function chooseDate(day: string) {
+    setDate(day);
+    setTime(timeForDay(day, time));
+    setSuggestions(null);
+  }
+
+  function chooseTime(newTime: string) {
+    setTime(newTime);
+    setSuggestions(null);
+  }
+
+  function chooseGuests(count: number) {
+    setGuests(count);
+    setSuggestions(null);
+  }
+
+  function checkAvailability() {
+    // 1. Check the name and the phone.
+    const digits = phone.replace(/\D/g, '');
+    const newNameError = name.trim() === '' ? 'Please type your name.' : '';
+    const newPhoneError = digits.length < 9 ? 'Please type your phone number (at least 9 digits).' : '';
+    setNameError(newNameError);
+    setPhoneError(newPhoneError);
+    if (newNameError || newPhoneError) return;
+
+    // 2. Ask the booking service for a free table (sequence diagram).
+    const bookings = OTHER_BOOKINGS;
+    const table = findFreeTable(date, time, guests, bookings);
+
+    if (table) {
+      // [table found]: go on to the pre-order.
+      setSuggestions(null);
+      router.push({
+        pathname: '/preorder',
+        params: {
+          date,
+          time,
+          guests: String(guests),
+          table: String(table.number),
+          name: name.trim(),
+          phone: phone.trim(),
+        },
+      });
+    } else {
+      // [no free table]: suggest other times on the same day.
+      setSuggestions(suggestOtherTimes(date, time, guests, bookings));
+    }
+  }
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Booking a table is coming soon.</Text>
-    </View>
+    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <Text style={styles.section}>Date</Text>
+      <View style={styles.wrap}>
+        {DAYS.map((day) => (
+          <ChoiceChip key={day} label={dayLabel(day)} selected={day === date} onPress={() => chooseDate(day)} />
+        ))}
+      </View>
+
+      <Text style={styles.section}>Time</Text>
+      {times.length === 0 ? (
+        <Text style={styles.text}>No more times today. Please choose another day.</Text>
+      ) : (
+        <View style={styles.wrap}>
+          {times.map((t) => (
+            <ChoiceChip key={t} label={t} selected={t === time} onPress={() => chooseTime(t)} />
+          ))}
+        </View>
+      )}
+
+      <Text style={styles.section}>Number of guests</Text>
+      <Stepper value={guests} min={1} max={MAX_GUESTS} onChange={chooseGuests} label="guests" />
+      <Text style={styles.hint}>More than {MAX_GUESTS} guests? Call us: +998 71 200 00 00</Text>
+
+      <TextField label="Your name" value={name} onChangeText={setName} placeholder="Aziz" error={nameError} />
+      <TextField
+        label="Phone"
+        value={phone}
+        onChangeText={setPhone}
+        placeholder="+998 90 123 45 67"
+        keyboardType="phone-pad"
+        error={phoneError}
+      />
+
+      {suggestions !== null && (
+        <View style={styles.noTable} accessibilityLiveRegion="polite">
+          <Text style={styles.noTableTitle}>
+            No free table for {guests} on {formatDate(date)} at {time}.
+          </Text>
+          {suggestions.length > 0 ? (
+            <>
+              <Text style={styles.text}>These times are free — tap one:</Text>
+              <View style={styles.wrap}>
+                {suggestions.map((t) => (
+                  <ChoiceChip key={t} label={t} selected={false} onPress={() => chooseTime(t)} />
+                ))}
+              </View>
+            </>
+          ) : (
+            <Text style={styles.text}>This day is full. Please choose another day.</Text>
+          )}
+        </View>
+      )}
+
+      <View style={styles.button}>
+        <BigButton title="Check availability" onPress={checkAvailability} disabled={times.length === 0} />
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: Spacing.l },
-  text: { fontSize: FontSize.body, color: Colors.text },
+  content: {
+    padding: Spacing.l,
+    gap: Spacing.m,
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
+  },
+  section: {
+    fontSize: FontSize.large,
+    fontWeight: 'bold',
+    color: Colors.text,
+    marginTop: Spacing.s,
+  },
+  wrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.s,
+  },
+  text: {
+    fontSize: FontSize.body,
+    color: Colors.text,
+  },
+  hint: {
+    fontSize: FontSize.small + 1,
+    color: Colors.textSecondary,
+  },
+  noTable: {
+    backgroundColor: '#FDECEA',
+    borderColor: Colors.danger,
+    borderWidth: 2,
+    borderRadius: 14,
+    padding: Spacing.m,
+    gap: Spacing.s,
+  },
+  noTableTitle: {
+    fontSize: FontSize.body,
+    fontWeight: 'bold',
+    color: Colors.danger,
+  },
+  button: {
+    marginTop: Spacing.s,
+    marginBottom: Spacing.xl,
+  },
 });

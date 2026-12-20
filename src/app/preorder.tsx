@@ -62,7 +62,9 @@ export default function PreOrderScreen() {
     );
     addBooking(booking);
     // Close Book a table and Pre-order: the back gesture must not lead to them.
-    router.dismissAll();
+    if (router.canDismiss()) {
+      router.dismissAll();
+    }
     router.push({ pathname: '/confirmed', params: { id: booking.id } });
   }
 

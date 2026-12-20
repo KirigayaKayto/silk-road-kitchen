@@ -25,14 +25,14 @@ and the class and sequence diagrams in `docs/uml/`.
 - [x] "Check availability": if a table is free, go on to the Pre-order screen;
       if not, show "No free table" and suggest the nearest free times
 
-## Phase 4 — Pre-order and confirmation
-- [ ] Pre-order screen: every dish with `−` / `+` buttons, subtotal per dish,
+## Phase 4 — Pre-order and confirmation ✅
+- [x] Pre-order screen: every dish with `−` / `+` buttons, subtotal per dish,
       total in UZS, the time when the kitchen starts cooking
-- [ ] Pre-order only when the booking is at least 2 hours away (Malika's rule);
+- [x] Pre-order only when the booking is at least 2 hours away (Malika's rule);
       "Skip pre-order" is always possible
-- [ ] "Confirm booking": the service creates the booking and the pre-order,
+- [x] "Confirm booking": the service creates the booking and the pre-order,
       sends the pre-order to the kitchen and returns a confirmation number
-- [ ] Booking confirmed screen with the number and a summary
+- [x] Booking confirmed screen with the number and a summary
 
 ## Phase 5 — My Bookings
 - [ ] Bookings saved on the phone with AsyncStorage

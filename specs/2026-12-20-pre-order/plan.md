@@ -23,8 +23,8 @@
 1. `src/app/preorder.tsx`: summary; 2-hour rule; dishes by category with
    `Stepper` and subtotals; footer with total, kitchen start time and
    "Confirm booking".
-2. `src/app/confirmed.tsx`: confirmation number, summary, pre-order lines,
-   total; "My bookings" and "Back to Home"; no back button.
+2. `src/app/confirmed.tsx`: confirmation number; "Show details" / "Hide
+   details" for the summary, pre-order lines and total; "My bookings" and "Back to Home"; no back button.
 
 ## 5. Check
 1. `npx tsc --noEmit` passes.

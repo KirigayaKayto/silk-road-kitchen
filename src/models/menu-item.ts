@@ -11,6 +11,7 @@ export type MenuItem = {
   category: Category;
   price: number; // whole UZS
   prepMinutes: number; // how long the kitchen needs to cook it
+  ingredients: string; // main ingredients, shown in the menu list
   description: string;
   emoji: string; // stands in for a photo until real photos arrive
 };

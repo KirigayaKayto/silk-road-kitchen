@@ -13,4 +13,6 @@ The phase can be merged when every item holds:
 - [x] "Book a table" on Dish details opens the Book a table screen.
 - [x] Opening `/dish/unknown` in the browser shows "Dish not found" (the app
       does not crash).
-- [x] Text in the rows is at least 18 pt.
+- [x] Every dish row shows the main ingredients between the name and the price
+      (Plov: "Rice, beef, carrots, chickpeas").
+- [x] Text in the rows is at least 18 pt, the ingredients too.

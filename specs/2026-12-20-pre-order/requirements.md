@@ -20,8 +20,8 @@
   2 hours before your visit. You can order at the restaurant." and the guest can
   still confirm the booking.
 - **One button:** "Confirm booking". If no dish is chosen, the booking is made
-  without a pre-order (this replaces the "Skip pre-order" button of the
-  wireframe: one button is simpler for older guests).
+  without a pre-order (no separate "Skip pre-order" button: one button is
+  simpler for older guests).
 - The dishes are listed by category, as on the Menu. Each dish: 0 to 20.
 - The total and "Confirm booking" stay at the bottom of the screen while the
   list scrolls.
@@ -34,6 +34,10 @@
 - **Confirmation number:** `SRK-` and 4 digits, e.g. `SRK-4821`.
 - A new booking is created with status `requested` and then `confirm()`ed, so
   it is stored as `confirmed`.
+- **Details are closed at first**, as in the Booking confirmed wireframe: the
+  screen shows "Your table is booked!" and the confirmation number; "Show
+  details" opens the date, guests, table, name and dishes, and "Hide details"
+  closes them.
 - The Booking confirmed screen has no back button (the booking is done), and
   two buttons: "My bookings" and "Back to Home".
 

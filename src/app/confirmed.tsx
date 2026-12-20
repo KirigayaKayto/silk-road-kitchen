@@ -1,9 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BigButton } from '@/components/big-button';
 import { PreOrderLines } from '@/components/pre-order-lines';
-import { Colors, FontSize, Spacing } from '@/constants/theme';
+import { Colors, FontSize, MIN_BUTTON_HEIGHT, Spacing } from '@/constants/theme';
 import { useBookings } from '@/state/bookings-context';
 import { formatDate } from '@/utils/time';
 
@@ -11,6 +12,7 @@ export default function ConfirmedScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { bookings, loaded } = useBookings();
   const booking = bookings.find((b) => b.id === id);
+  const [showDetails, setShowDetails] = useState(false);
 
   // Leave the booking screens and open a tab.
   function goTo(tab: '/' | '/bookings') {
@@ -42,19 +44,29 @@ export default function ConfirmedScreen() {
       <Text style={styles.title}>Your table is booked!</Text>
       <Text style={styles.number}>Confirmation number {booking.confirmationNumber}</Text>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>
-          {formatDate(booking.date)} · {booking.time}
-        </Text>
-        <Text style={styles.text}>
-          {booking.guests} guests · Table {booking.tableNumber}
-        </Text>
-        <Text style={styles.text}>
-          {booking.customer.name} · {booking.customer.phone}
-        </Text>
-        <View style={styles.divider} />
-        <PreOrderLines preOrder={booking.preOrder} bookingTime={booking.time} />
-      </View>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: showDetails }}
+        onPress={() => setShowDetails(!showDetails)}
+        style={styles.toggle}>
+        <Text style={styles.toggleText}>{showDetails ? 'Hide details ▴' : 'Show details ▾'}</Text>
+      </Pressable>
+
+      {showDetails && (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>
+            {formatDate(booking.date)} · {booking.time}
+          </Text>
+          <Text style={styles.text}>
+            {booking.guests} {booking.guests === 1 ? 'guest' : 'guests'} · Table {booking.tableNumber}
+          </Text>
+          <Text style={styles.text}>
+            {booking.customer.name} · {booking.customer.phone}
+          </Text>
+          <View style={styles.divider} />
+          <PreOrderLines preOrder={booking.preOrder} bookingTime={booking.time} />
+        </View>
+      )}
 
       <BigButton title="My bookings" onPress={() => goTo('/bookings')} />
       <BigButton title="Back to Home" variant="outline" onPress={() => goTo('/')} />
@@ -96,6 +108,16 @@ const styles = StyleSheet.create({
     color: Colors.text,
     textAlign: 'center',
     fontWeight: '600',
+  },
+  toggle: {
+    minHeight: MIN_BUTTON_HEIGHT,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  toggleText: {
+    fontSize: FontSize.body,
+    fontWeight: 'bold',
+    color: Colors.primary,
   },
   card: {
     backgroundColor: Colors.card,

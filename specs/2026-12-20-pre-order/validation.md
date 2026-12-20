@@ -9,8 +9,10 @@ The phase can be merged when every item holds:
       **Total 81 000 UZS**, "Kitchen starts cooking at 18:00".
 - [x] The total and "Confirm booking" stay visible while the list scrolls.
 - [x] `−` cannot go below 0.
-- [x] "Confirm booking" opens Booking confirmed with a number like `SRK-1234`,
-      Friday 19:00, 4 guests, table 6, 1 × Plov, 2 × Achichuk salad, 81 000 UZS.
+- [x] "Confirm booking" opens Booking confirmed with a number like `SRK-1234`;
+      the details are closed.
+- [x] "Show details" opens Friday 19:00, 4 guests, table 6, 1 × Plov, 2 × Achichuk salad, 81 000 UZS;
+      "Hide details" closes them again.
 - [x] The browser console shows the order sent to the kitchen, with each dish,
       its quantity and the start time 18:00.
 - [x] Booking confirmed has no back button; "Back to Home" opens Home and
@@ -21,4 +23,4 @@ The phase can be merged when every item holds:
       2 hours before your visit" and no dishes, and can still be confirmed
       without a pre-order.
 - [x] Confirming with no dishes chosen makes a booking without a pre-order
-      ("No pre-order" on the confirmed screen).
+      ("No pre-order" in the details of the confirmed screen).

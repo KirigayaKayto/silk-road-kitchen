@@ -16,6 +16,7 @@ and the class and sequence diagrams in `docs/uml/`.
 - [x] Menu screen grouped by category, with photo, name and price in UZS
 - [x] Dish details screen (photo, name, price, cooking time, description)
       with a "Book a table" button
+- [x] Replan after the wireframes: main ingredients in every row of the menu
 
 ## Phase 3 — Book a table ✅
 - [x] Types from the class diagram in `src/models/`, mock tables in `src/data/`
@@ -29,10 +30,11 @@ and the class and sequence diagrams in `docs/uml/`.
 - [x] Pre-order screen: every dish with `−` / `+` buttons, subtotal per dish,
       total in UZS, the time when the kitchen starts cooking
 - [x] Pre-order only when the booking is at least 2 hours away (Malika's rule);
-      "Skip pre-order" is always possible
+      booking without dishes is always possible
 - [x] "Confirm booking": the service creates the booking and the pre-order,
       sends the pre-order to the kitchen and returns a confirmation number
 - [x] Booking confirmed screen with the number and a summary
+- [x] Replan after the wireframes: "Show details" on Booking confirmed
 
 ## Phase 5 — My Bookings ✅
 - [x] Bookings saved on the phone with AsyncStorage

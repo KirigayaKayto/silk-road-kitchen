@@ -8,7 +8,7 @@
 ## 2. Menu screen
 1. `src/components/dish-picture.tsx`: the emoji tile in a given size.
 2. `src/app/(tabs)/menu.tsx`: a `SectionList` with one section per category;
-   each row shows the picture, name, price and `›`; tapping a row opens
+   each row shows the picture, name, ingredients, price and `›`; tapping a row opens
    `/dish/<id>`.
 
 ## 3. Dish details screen

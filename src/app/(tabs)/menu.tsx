@@ -30,6 +30,7 @@ export default function MenuScreen() {
           <DishPicture emoji={item.emoji} size={64} />
           <View style={styles.rowText}>
             <Text style={styles.name}>{item.name}</Text>
+            <Text style={styles.ingredients}>{item.ingredients}</Text>
             <Text style={styles.price}>{formatPrice(item.price)}</Text>
           </View>
           <Text style={styles.chevron}>›</Text>
@@ -76,6 +77,10 @@ const styles = StyleSheet.create({
     fontSize: FontSize.body,
     fontWeight: 'bold',
     color: Colors.text,
+  },
+  ingredients: {
+    fontSize: FontSize.body,
+    color: Colors.textSecondary,
   },
   price: {
     fontSize: FontSize.body,
